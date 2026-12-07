@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head><title>Priya's App</title></head>
+<body style="text-align:center; font-family: sans-serif; margin-top:100px;">
+  <h1>Three Tier App - By Priya</h1>
+  <button onclick="checkBackend()" style="padding:10px 20px; font-size:18px;">Backend Check Karo</button>
+  <h2 id="result"></h2>
+  <script>
+    async function checkBackend(){
+      let res = await fetch('http://localhost:5000/api');
+      let data = await res.json();
+      document.getElementById('result').innerText = data.message;
+    }
+  </script>
+</body>
+</html>
